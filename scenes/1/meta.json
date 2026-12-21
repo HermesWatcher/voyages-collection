@@ -1,0 +1,32 @@
+{
+  "name": "Canopy Call",
+  "id": "canopy-call",
+  "worlds": [
+    "Sunrise",
+    "Moonpool"
+  ],
+  "who": "Call the flock",
+  "tip": "Tap the macaw to call its flock, then tap again for a flight over the falls.",
+  "alt": "A scarlet macaw and a tree frog share the jungle above a lagoon.",
+  "tones": [
+    "#061b1a",
+    "#123935",
+    "#f9d67e",
+    "#c1eee2"
+  ],
+  "align": [
+    0.5,
+    0.67
+  ],
+  "actions": {
+    "hero": "Call the flock",
+    "second": "Fly the canopy",
+    "prop": "Leap between leaves",
+    "sky": "Release morphos",
+    "land": "Stir the lagoon",
+    "typing": "Feed the macaw",
+    "sweep": "Scatter leaves",
+    "drag": "Guide the macaw",
+    "jump": "Change light"
+  }
+}

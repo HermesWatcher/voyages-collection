@@ -1,0 +1,32 @@
+{
+  "name": "Petal Pond",
+  "id": "petal-pond",
+  "worlds": [
+    "Sakura",
+    "Maple"
+  ],
+  "who": "Gather the koi",
+  "tip": "Tap the koi to gather its companions, then tap again for a circular dance.",
+  "alt": "Four ornamental koi and a floating lotus in a Japanese garden pond.",
+  "tones": [
+    "#061e20",
+    "#153937",
+    "#ffbfd8",
+    "#d8eee9"
+  ],
+  "align": [
+    0.5,
+    0.67
+  ],
+  "actions": {
+    "hero": "Gather the koi",
+    "second": "Circle the lotus",
+    "prop": "Open a blossom",
+    "sky": "Stir the branches",
+    "land": "Float a wish",
+    "typing": "Release petals",
+    "sweep": "Send paper boats",
+    "drag": "Lead the koi",
+    "jump": "Change season"
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voyages Collection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050b17;color:#edf7ff;font:14px "Segoe UI",system-ui,sans-serif;overflow:hidden}main{position:relative;height:100dvh;overflow:hidden;background:var(--bg)!important}
+#dock{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;width:min(640px,75%);background:var(--card);border-radius:16px;padding:12px 14px;min-height:56px}
+#dock:focus-within{outline:1px solid var(--accent)}input{min-width:0;flex:1;font:inherit;font-size:16px;background:transparent;color:white;outline:none;border:0}input::placeholder{color:var(--dim)}
+button,select{color:inherit;background:none;border:none;font:inherit;cursor:pointer;border-radius:7px;padding:8px 11px}option{background:#101e30}button:hover,button:focus-visible,select:hover{background:#20364e;outline-color:#92dfff}
+#dock button{background:var(--accent);color:#081124;border-radius:50%;width:32px;height:32px;padding:0;font-size:20px}
+nav{position:fixed;top:8px;right:10px;display:flex;gap:3px;background:#081423da;border:1px solid #48657b77;border-radius:10px;font-size:12px;color:#d4e8f5;backdrop-filter:blur(12px)}nav[hidden]{display:none}
+article{margin:14vh auto 0;max-width:min(640px,84vw);line-height:1.6}article p{padding:12px 18px;border-radius:16px;background:var(--card);width:fit-content;margin:0 0 25px auto}
+[data-chat-landing=true] article{display:none}[data-chat-landing=false] #dock{top:84%}
+dialog{background:#0b1524;color:white;border:1px solid #48657b;border-radius:20px;padding:24px;width:min(92vw,510px);max-height:85dvh}dialog::backdrop{background:#0308149c;backdrop-filter:blur(6px)}h1{font-size:26px;margin:0 0 12px;letter-spacing:-.04em}dialog p{color:#bcd1df;line-height:1.5}dialog div{display:grid;gap:6px}dialog div button{text-align:left;padding:10px;background:#14283c;color:#bfefff}dialog button[value]{float:right}
+@media(max-width:600px){#dock{width:88%;padding:7px;min-height:44px;gap:5px}input{font-size:14px}nav{top:5px;right:4px}nav button,select{padding:7px 5px}select{max-width:126px}}
+@media(max-height:480px){nav{top:2px;right:4px;font-size:11px}nav button,select{padding:4px 7px}#dock{min-height:36px;padding:3px 10px}article{margin-top:6vh}article p{margin-bottom:4px}}
+</style>
+<main data-chat-surface data-chat-landing="true"><article><p>Where should we go next?</p><h2>Follow the light</h2>Try the second destination when you return to a new chat.</article>
+<div id="dock" data-slot="composer-root"><span aria-hidden="true">＋</span><input autocomplete="off" placeholder="Try typing here…" aria-label="Offline composer. Nothing is sent." maxlength="160"><button title="Clear text" aria-label="Clear text">×</button></div></main>
+<nav aria-label="Preview controls" hidden><select aria-label="Choose scene"></select><button id="guide">Guide</button><button id="mode">Sample chat</button><button id="play">Pause</button></nav>
+<dialog><form method="dialog"><button value="close">Close ×</button></form><h1></h1><p id="tips"></p><div id="controls"></div><p id="more"></p><p>Offline preview. Nothing is sent. Use the arrow keys to change scenes, F to hide controls and Esc to restore them.</p></dialog>
+<script>
+/*CODE*/
+const q=s=>document.querySelector(s),host=q('main'),bar=q('input'),dialog=q('dialog'),prefs={hud:true,level:'alive',paused:false,save(){}}
+const style=document.createElement('style');style.textContent=phCSS;document.head.append(style)
+const reduce=matchMedia('(prefers-reduced-motion:reduce)'),local=parent===window
+let stage,index=-1,pass=0
+function update(){
+ q('#play').disabled=reduce.matches;q('#play').textContent=reduce.matches?'Motion off':prefs.paused?'Resume':'Pause'
+ for(const el of q('#controls').children)el.disabled=el.dataset.action!=='jump'&&(reduce.matches||prefs.paused)
+ stage?.refresh()
+}
+function render(data){
+ const i=data.index,m=voyageRows[i]
+ if(!Number.isInteger(i)||!m||typeof data.paused!=='boolean')return
+ const home=data.mode!=='conversation'
+ host.dataset.chatLanding=String(home);q('#mode').textContent=home?'Sample chat':'New chat';q('#guide').disabled=!home
+ for(const k of ['width','height'])if(Number.isInteger(data[k])&&data[k]>0&&data[k]<=8192)host.style[k]=data[k]+'px'
+ prefs.paused=data.paused
+ if(i!==index){
+  stage?.dispose();index=i;bar.value='';prefs.world=0
+  document.documentElement.dataset.hermesTheme='hw-voyages-'+m.id
+  document.title=m.name+' · Voyages';q('select').value=i
+  ;['bg','card','accent','dim'].forEach((key,j)=>host.style.setProperty('--'+key,m.tones[j]))
+  q('h1').textContent=m.name
+  q('#tips').textContent=m.tip+' Signal the main character twice for a second response.'
+  q('#more').textContent='Type · '+m.actions.typing+'. Sweep the prompt · '+m.actions.sweep+'. Drag · '+m.actions.drag+'.'
+  q('#controls').replaceChildren()
+  for(const k of ['hero','prop','sky','land','jump']){
+   const b=document.createElement('button');b.textContent=k==='hero'?m.actions.hero+' / '+m.actions.second:m.actions[k];b.dataset.action=k
+   b.onclick=()=>{dialog.close();stage.action(voyageKey(index,k))}
+   q('#controls').append(b)
+  }
+  stage=voyageMount(host,i,prefs)
+ }
+ update()
+ if(!local){
+  const current=++pass
+  let tries=0
+  function ack(){
+   if(current!==pass)return
+   if(!home||host.querySelector('[data-points]'))parent.postMessage({rendered:i},'*')
+   else if(tries++<300)requestAnimationFrame(ack)
+  }
+  requestAnimationFrame(ack)
+ }
+}
+q('#guide').onclick=()=>dialog.showModal()
+q('#mode').onclick=()=>render({index,paused:prefs.paused,mode:host.dataset.chatLanding==='true'?'conversation':'landing'})
+q('#dock button').onclick=()=>{bar.value='';bar.focus()}
+q('#play').onclick=()=>{prefs.paused=!prefs.paused;update()}
+reduce.addEventListener('change',update)
+if(local){
+ q('nav').hidden=false
+ voyageRows.forEach((m,i)=>q('select').add(new Option(m.name,i)))
+ const select=()=>render({index:Math.max(0,voyageRows.findIndex(m=>m.id===location.hash.slice(1))),paused:prefs.paused})
+ q('select').onchange=e=>location.hash=voyageRows[Number(e.target.value)].id
+ addEventListener('hashchange',select);select()
+}else{
+ addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data)render(e.data)})
+ const report=()=>parent.postMessage({vw:innerWidth,vh:innerHeight},'*')
+ addEventListener('resize',report);report();parent.postMessage('nous-ready','*')
+}
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(local)q('nav').hidden=false;else parent.postMessage('close-preview','*')}
+ if(!local||e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey||dialog.open)return
+ if(e.key.toLowerCase()==='f')q('nav').hidden=!q('nav').hidden
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')location.hash=voyageRows[(index+(e.key==='ArrowRight'?1:10*voyageRows.length-1))%voyageRows.length].id
+})
+</script></html>

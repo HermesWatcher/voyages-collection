@@ -1,0 +1,32 @@
+{
+  "name": "Sunset Miles",
+  "id": "sunset-miles",
+  "worlds": [
+    "Mesa",
+    "Pacific"
+  ],
+  "who": "Accelerate",
+  "tip": "Tap the van to accelerate, then tap again to roll out the campsite awning.",
+  "alt": "A retriever drives a vintage orange surf van beneath a striped balloon.",
+  "tones": [
+    "#241425",
+    "#442536",
+    "#ffcf88",
+    "#f4d9cb"
+  ],
+  "align": [
+    0.5,
+    0.87
+  ],
+  "actions": {
+    "hero": "Accelerate",
+    "second": "Unfurl the awning",
+    "prop": "Launch balloon fleet",
+    "sky": "Call shooting stars",
+    "land": "Light a campfire",
+    "typing": "Tune the radio",
+    "sweep": "Engage overdrive",
+    "drag": "Steer the van",
+    "jump": "Change the coast"
+  }
+}

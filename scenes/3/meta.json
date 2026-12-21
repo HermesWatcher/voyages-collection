@@ -1,0 +1,32 @@
+{
+  "name": "Rainy Chapter",
+  "id": "rainy-chapter",
+  "worlds": [
+    "Loft",
+    "London"
+  ],
+  "who": "Read with the cat",
+  "tip": "Type to open the cat’s book, then sweep the spines to release a paper flock.",
+  "alt": "An orange tabby and a teal teacup on a row of leather books in a rainlit library.",
+  "tones": [
+    "#1c161d",
+    "#372427",
+    "#ffcc8c",
+    "#f7e1cd"
+  ],
+  "align": [
+    0.5,
+    0.66
+  ],
+  "actions": {
+    "hero": "Bat the yarn",
+    "second": "Curl up for a nap",
+    "prop": "Brew a heart",
+    "sky": "Call a thunderstorm",
+    "land": "Gather amber moths",
+    "typing": "Open the book",
+    "sweep": "Release paper birds",
+    "drag": "Lift the cat",
+    "jump": "Change reading rooms"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Polar Post",
+  "id": "polar-post",
+  "worlds": [
+    "Fjord",
+    "Ice shelf"
+  ],
+  "who": "Call the airship",
+  "tip": "Tap the lantern to call the mail ship and type to give the fox a letter.",
+  "alt": "A red-scarfed Arctic fox beside a brass lantern, with snow and flowing aurora above a frozen fjord.",
+  "tones": [
+    "#07172c",
+    "#16334b",
+    "#91ffe4",
+    "#ccf0ff"
+  ],
+  "align": [
+    0.5,
+    0.65
+  ],
+  "actions": {
+    "hero": "Howl to the stars",
+    "second": "Pounce in snow",
+    "prop": "Call the mail ship",
+    "sky": "Bend the aurora",
+    "land": "Crack the ice",
+    "typing": "Collect the letter",
+    "sweep": "Raise a blizzard",
+    "drag": "Lift the fox",
+    "jump": "Cross the Arctic"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Blue Below",
+  "id": "blue-below",
+  "worlds": [
+    "Reef",
+    "Abyss"
+  ],
+  "who": "Pulse sonar",
+  "tip": "Tap the manta to send out sonar, then tap it again to dive toward the reef.",
+  "alt": "A giant manta and green sea turtle cross sunken arches above living coral.",
+  "tones": [
+    "#031829",
+    "#0b3345",
+    "#7af4f8",
+    "#c4f4fa"
+  ],
+  "align": [
+    0.5,
+    0.67
+  ],
+  "actions": {
+    "hero": "Pulse sonar",
+    "second": "Dive and bank",
+    "prop": "Guide the turtle",
+    "sky": "Summon jellies",
+    "land": "Raise bubbles",
+    "typing": "Flash the gills",
+    "sweep": "Call a school",
+    "drag": "Steer the manta",
+    "jump": "Change depth"
+  }
+}

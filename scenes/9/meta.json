@@ -1,0 +1,32 @@
+{
+  "name": "Star Keeper",
+  "id": "star-keeper",
+  "worlds": [
+    "Summit",
+    "Aurora"
+  ],
+  "who": "Unfold telescope",
+  "tip": "Signal the astronomer to unfold its telescope, then turn the pages of the celestial atlas.",
+  "alt": "A clockwork astronomer reads beside a snowy owl under a starry sky.",
+  "tones": [
+    "#081633",
+    "#1d2a46",
+    "#ffe192",
+    "#fce9c4"
+  ],
+  "align": [
+    0.3,
+    0.75
+  ],
+  "actions": {
+    "hero": "Unfold telescope",
+    "second": "Turn gilded pages",
+    "prop": "Send an owl signal",
+    "sky": "Create an eclipse",
+    "land": "Release lanterns",
+    "typing": "Transcribe the atlas",
+    "sweep": "Connect stars",
+    "drag": "Move the astronomer",
+    "jump": "Travel to a new summit"
+  }
+}

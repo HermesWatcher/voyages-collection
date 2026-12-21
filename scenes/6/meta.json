@@ -1,0 +1,32 @@
+{
+  "name": "Ember Isles",
+  "id": "ember-isles",
+  "worlds": [
+    "Sunspire",
+    "Ashfall"
+  ],
+  "who": "Hatch the egg",
+  "tip": "Tap the glowing egg to call a hatchling, then signal the dragon for fire.",
+  "alt": "An emerald dragon glides above a glowing egg and a row of jewels against floating castles and waterfalls.",
+  "tones": [
+    "#211831",
+    "#422947",
+    "#ffce83",
+    "#ffe8cd"
+  ],
+  "align": [
+    0.5,
+    0.56
+  ],
+  "actions": {
+    "hero": "Breathe fire",
+    "second": "Fly a loop",
+    "prop": "Hatch the egg",
+    "sky": "Summon comets",
+    "land": "Erupt a volcano",
+    "typing": "Draw a magic seal",
+    "sweep": "Release a firebird",
+    "drag": "Guide the dragon",
+    "jump": "Traverse the isles"
+  }
+}

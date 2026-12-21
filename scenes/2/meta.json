@@ -1,0 +1,32 @@
+{
+  "name": "Neon Courier",
+  "id": "neon-courier",
+  "worlds": [
+    "Nightfall",
+    "Daybreak"
+  ],
+  "who": "Fire afterburners",
+  "tip": "Tap the rider to ignite the afterburners, then tap again to sweep the skyline.",
+  "alt": "A helmeted courier and a cargo drone fly above a city.",
+  "tones": [
+    "#080e22",
+    "#18223e",
+    "#8afaff",
+    "#d7ddff"
+  ],
+  "align": [
+    0.55,
+    0.64
+  ],
+  "actions": {
+    "hero": "Fire afterburners",
+    "second": "Activate lidar",
+    "prop": "Lower a parcel",
+    "sky": "Summon lightning",
+    "land": "Open racing gates",
+    "typing": "Transmit a signal",
+    "sweep": "Charge turbines",
+    "drag": "Pilot the bike",
+    "jump": "Cross the skyline"
+  }
+}

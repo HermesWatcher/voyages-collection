@@ -1,0 +1,28 @@
+{
+  "id": "perihelion",
+  "name": "Perihelion",
+  "worlds": [
+    "Pelagos",
+    "Cinder"
+  ],
+  "tones": [
+    "#050b17",
+    "#101e30",
+    "#85e6ff",
+    "#b4cbdf"
+  ],
+  "who": "Repair the hull",
+  "tip": "Tap the astronaut twice to repair the hull. Jump to Cinder to explore a volcanic orbit.",
+  "alt": "A survey vessel and tethered astronaut above the blue limb of Pelagos.",
+  "actions": {
+    "hero": "Signal the astronaut",
+    "second": "Repair the airlock",
+    "prop": "Deploy twin probes",
+    "sky": "Scan the rings",
+    "land": "Trigger the aurora",
+    "typing": "Run suit diagnostics",
+    "sweep": "Charge the drive",
+    "drag": "Test the tether",
+    "jump": "Jump to the next orbit"
+  }
+}
