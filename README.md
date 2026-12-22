@@ -29,6 +29,10 @@ Install the **[full collection](https://github.com/HermesWatcher/voyages-collect
 
 ## Install
 
+**From GitHub** — In Hermes Desktop’s plugin installer, enter `https://github.com/HermesWatcher/voyages-collection` and use the default branch for the full collection. The original `v1.0.0` tag contains development source at the root. For that version, use the release ZIP below. If Voyages already appears under Plugins but offers no themes, back up its folder outside `desktop-plugins` with Desktop closed before reinstalling. Do not install both copies.
+
+**From a release ZIP** — Choose this method for individual scenes or a manual installation.
+
 1. Close Hermes Desktop and extract the release ZIP in a temporary folder. GitHub’s automatic source archives are for development.
 2. Find the `desktop-plugins` directory in your active Hermes home. Windows normally uses `%LOCALAPPDATA%\hermes\desktop-plugins`. On macOS and Linux use `~/.hermes/desktop-plugins`. A custom Hermes home takes priority.
 3. Copy only the folder containing `plugin.js`. The full pack should end in `desktop-plugins/voyages-collection/plugin.js`. Canopy Call alone should end in `desktop-plugins/voyages-canopy-call/plugin.js`. Keep the README outside.
@@ -63,6 +67,8 @@ Run the following from the repository root with Python 3.10 or later. The build 
 python build.py
 python verify.py
 ```
+
+The root `plugin.js` is the generated Desktop entry point. Edit `entry.js` or the scene and runtime sources, then run `python build.py --refresh-plugin` and `python verify.py`. Include the refreshed file in the same commit. A normal build leaves the root file untouched so verification can catch stale copies.
 
 The builder writes eleven ZIPs, the preview, scene metadata and SHA-256 checksums to `dist/`. The verifier checks digests, installation paths, scene membership and embedded assets. The complete plugin was filmed on Linux in Hermes Desktop. Platform layouts and future Desktop releases may differ.
 

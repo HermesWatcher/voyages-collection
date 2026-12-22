@@ -36,6 +36,7 @@ for line, name in zip(sums, names):
     check(line == hashlib.sha256((dist / name).read_bytes()).hexdigest() + '  ' + name, name)
 
 pack, guide = inspect(collection, 'voyages-collection')
+check((base / 'plugin.js').read_bytes() == pack, 'Root plugin.js differs from the pack. Run python build.py --refresh-plugin and review the result.')
 preview = (dist / 'voyages.html').read_bytes()
 for i, row in enumerate(rows):
     folder = base / 'scenes' / str(i)

@@ -14,7 +14,7 @@ def solo(index, row, images, factory):
  slug = row['id']
  plugin = 'voyages-' + slug
  label = 'Voyages Solo · ' + row['name']
- entry = read('plugin.js').replace('voyages-collection',plugin).replace('Voyages Collection',label)
+ entry = read('entry.js').replace('voyages-collection',plugin).replace('Voyages Collection',label)
  entry = entry.replace('hw-voyages-', 'hw-voyages-single-')
  entry = entry.replace("area:PALETTE_AREA,id,data:",f"area:PALETTE_AREA,id:'{plugin}-'+id,data:")
  entry = entry.replace("label:'Voyages · '+label",f"label:id.startsWith('show-')?'{label}':'{label} · '+label")
@@ -77,9 +77,11 @@ def build(indices,preview):
  write('voyages.html',page)
  write('scenes.json',json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
  license_text=read('LICENSE')
- script="import { THEMES_AREA, PALETTE_AREA, requestTheme } from '@hermes/plugin-sdk'\n/* Original code only. Embedded artwork is excluded.\n"+license_text+"*/\n"+code+read('plugin.js')
+ script="import { THEMES_AREA, PALETTE_AREA, requestTheme } from '@hermes/plugin-sdk'\n/* Original code only. Embedded artwork is excluded.\n"+license_text+"*/\n"+code+read('entry.js')
  guide=read('INSTALL.md')+'\n\n'+'\n'.join('### '+m['name']+'\n\n'+m['tip']+'\n\n'+'\n'.join('- '+k.title()+' — '+v for k,v in m['actions'].items())+'\n' for m in rows)+'\n## Artwork\n\n'+read('ARTWORK.md')+'\n## Code license\n\n'+license_text
  if len(script.encode()) > 16*1024**2: raise ValueError('Plugin exceeds the desktop limit')
+ if sys.argv[1:]==['--refresh-plugin']:
+  (root/'plugin.js').write_bytes(script.encode())
  archive=out/'Voyages-Collection-v1.0.0.zip'
  with zipfile.ZipFile(archive,'w') as z:
   for name,data in [('README.md',guide),('voyages-collection/plugin.js',script)]:
@@ -91,5 +93,6 @@ def build(indices,preview):
  releases=[archive,out/'voyages.html']+[solo(i,row,images[i],functions[i]) for i,row in enumerate(rows)]
  write('SHA256SUMS.txt',''.join(digest(f)+'  '+f.name+'\n' for f in releases))
 if __name__=='__main__':
- build([int(sys.argv[1])] if len(sys.argv)>1 else list(range(10)),len(sys.argv)>1)
+ preview=len(sys.argv)>1 and sys.argv[1]!='--refresh-plugin'
+ build([int(sys.argv[1])] if preview else list(range(10)),preview)
 
