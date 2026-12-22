@@ -1014,8 +1014,9 @@ function draw(g,s){
    const [cx,cy]=s.last.sky,spin=swirl*5+i*2
    petal(cx+cos(spin)*W*swirl*.61,cy+sin(spin)*H*.46*swirl+H*.21*swirl,9*U,spin+angle,pulse(swirl,1,.12))
   }
-  const lift=(a.typing-.02*i)/2.2
-  if(lift>0&&lift<1&&i%2===0)petal(L+C*(.5+.39*cos(i*7)*lift),S-8-roof*.73*lift*(.5+.49*depth),7*U,i+t*2,1-lift)
+  // Every key restarts a.typing, so each petal keeps its own clock and steady typing carries it all the way up.
+  const lift=a.typing<2.2?(t/2.2+.02*i)%1:0
+  if(lift>0&&lift<1&&i%2===0)petal(L+C*(.5+.39*cos(i*7)*lift),S-8-roof*.73*lift*(.5+.49*depth),7*U,i+t*2,(1-lift)*min(1,(2.2-a.typing)*2))
  }
  g.restore()
 }
@@ -1594,7 +1595,7 @@ function phImage(k){
 }
 function phMount(host,prefs){
  const root=document.createElement('div'),canvas=document.createElement('canvas'),g=canvas.getContext('2d')
- const fallback=new Image();fallback.src=phArt.a;fallback.alt=''
+ const fallback=new Image();fallback.src=prefs.world?phArt.b:phArt.a;fallback.alt=''
  root.className='ph-stage';root.setAttribute('aria-hidden','true');root.append(fallback,canvas)
  host.setAttribute('data-voyages-host','');host.prepend(root)
  const images=['a','b','ring','fire','ship','eva'].map(phImage)
@@ -1602,6 +1603,7 @@ function phMount(host,prefs){
  const {min,max,sin,cos,abs,pow,PI,hypot,exp}=Math,TAU=PI*2
  const sat=v=>min(1,max(0,v)),ease=v=>sat(v)**2*(3-2*sat(v)),lerp=(a,b,k)=>a+(b-a)*k
  const envelope=(age,d,r=.3)=>ease(age/r)*ease((d-age)/r)
+ const parked=()=>!!host.closest('[data-pane-hidden]')
  let alive=true,visible=true,open=false,still=false,raf=0,layout=0,last=0,t=0,seed=281,ready=false
  let W,H,D,S,L,C,U,F,input,area,points={},mx=0,my=0,px=0,py=0,hover='',entered=0,over=false
  let drag=null,floatX=0,floatY=0,speedX=0,speedY=0,freed=-50,down=null
@@ -1730,7 +1732,7 @@ function phMount(host,prefs){
   layout=0;if(!alive)return
   if(root.parentElement!==host)host.prepend(root)
   const thread=host.querySelector('[data-slot="aui_thread-content"]')
-  const empty=thread&&!thread.querySelector(':scope > :not([data-approval-stack],[aria-hidden="true"],.grid.flex-1:empty),[data-stack-count]:not([data-stack-count="0"])')
+  const empty=thread&&!thread.querySelector(':scope > :not([data-approval-stack],[aria-hidden="true"],.grid.flex-1:empty,.grid.flex-1:has(> [data-chat-empty-host])),[data-stack-count]:not([data-stack-count="0"])')
   const next=host.querySelector('[data-slot="composer-root"]:not([data-popped-out])')
   if(input!==next){if(input)resize.unobserve(input);input=next;if(input)resize.observe(input)}
   const r=input?.getBoundingClientRect()
@@ -1748,11 +1750,11 @@ function phMount(host,prefs){
  function schedule(){if(alive&&!layout)layout=requestAnimationFrame(measure)}
  function refresh(){
   cancelAnimationFrame(raf);raf=0
-  still=prefs.paused||reduced.matches||document.hidden||!visible||!open
+  still=prefs.paused||reduced.matches||document.hidden||!visible||!open||parked()
   root.classList.toggle('ph-still',still)
   if(still)leave()
-  if(reduced.matches&&t-jump<4.7){if(!changed)setWorld(1-world);changed=true;jump=-50}
-  if(open&&visible&&!document.hidden&&ready&&g&&W&&H&&S>0)raf=requestAnimationFrame(frame)
+  if((prefs.paused||reduced.matches)&&t-jump<4.7){if(!changed)setWorld(1-world);changed=true;jump=-50}
+  if(open&&visible&&!document.hidden&&!parked()&&ready&&g&&W&&H&&S>0)raf=requestAnimationFrame(frame)
  }
  function frame(now){
   raf=0;if(!alive||!open||!visible||document.hidden)return
@@ -2017,19 +2019,20 @@ function voyageMount(host,index,prefs){
  host.setAttribute('data-voyages-host','')
  const images={}
  for(const [k,url]of Object.entries(voyageArt[index])){const im=new Image();im.src=url;im.alt='';images[k]=im}
- root.append(images.a,canvas);host.prepend(root)
+ root.append(prefs.world?images.b:images.a,canvas);host.prepend(root)
  const g=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const {min,max,abs,hypot,PI}=Math
  const keys=['hero','second','prop','land','sky','typing','sweep','jump','drag']
  const s={images,state:{},points:{},world:prefs.world||0,t:0,dt:0,over:false,mx:0,my:0,hover:'',drag:null,rail:Array(16).fill(0),age:{},last:{}}
  for(const k of keys){s.age[k]=999;s.last[k]=[0,0]}
+ const parked=()=>!!host.closest('[data-pane-hidden]')
  let open=false,visible=true,ready=false,alive=true,raf=0,pending=0,previous=0,box,input,press=null,second=false,hovered=0
  const hits=new Set(),cells=Array(16).fill(-10)
  function layout(){
   pending=0;if(!alive)return
   if(!host.contains(root))host.prepend(root)
   const thread=host.querySelector('[data-slot="aui_thread-content"]')
-  const empty=thread&&!thread.querySelector(':scope > :not([data-approval-stack],[aria-hidden="true"],.grid.flex-1:empty),[data-stack-count]:not([data-stack-count="0"])')
+  const empty=thread&&!thread.querySelector(':scope > :not([data-approval-stack],[aria-hidden="true"],.grid.flex-1:empty,.grid.flex-1:has(> [data-chat-empty-host])),[data-stack-count]:not([data-stack-count="0"])')
   const el=host.querySelector('[data-slot="composer-root"]:not([data-popped-out])')
   if(input!==el){if(input)resize.unobserve(input);input=el;if(input)resize.observe(input)}
   const r=input?.getBoundingClientRect()
@@ -2049,12 +2052,12 @@ function voyageMount(host,index,prefs){
  function schedule(){if(alive&&!pending)pending=requestAnimationFrame(layout)}
  function refresh(){
   cancelAnimationFrame(raf);raf=0
-  s.still=!!(prefs.paused||reduced.matches||!visible||!open||document.hidden)
+  s.still=!!(prefs.paused||reduced.matches||!visible||!open||document.hidden||parked())
   s.hud=prefs.hud;s.alive=prefs.level==='alive'
   root.classList.toggle('ph-still',s.still)
   if(s.still||prefs.level==='ambient')leave()
-  if(reduced.matches&&s.age.jump<3.5){if(s.age.jump<1.75)swap();s.age.jump=999}
-  if(ready&&open&&visible&&g&&!document.hidden&&s.W&&s.H&&s.S>0)raf=requestAnimationFrame(frame)
+  if((prefs.paused||reduced.matches)&&s.age.jump<3.5){if(s.age.jump<1.75)swap();s.age.jump=999}
+  if(ready&&open&&visible&&g&&!document.hidden&&!parked()&&s.W&&s.H&&s.S>0)raf=requestAnimationFrame(frame)
  }
  function swap(){s.world=1-s.world;prefs.world=s.world;prefs.save('world',s.world)}
  function hit(x,y){
@@ -2180,7 +2183,9 @@ export default {
    if(active!==-1)for(const el of document.querySelectorAll('[data-chat-surface]'))if(!mounted.has(el))mounted.set(el,voyageMount(el,active,prefs))
   }
   const observer=new MutationObserver(records=>{
-   if(!task&&records.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches('[data-chat-surface]')||n.querySelector('[data-chat-surface]')))))task=requestAnimationFrame(sync)
+   // Desktop keeps inactive tabs mounted. Stop drawing while a scene is behind one.
+   if(records.some(r=>r.attributeName==='data-pane-hidden'))for(const m of mounted.values())m.refresh()
+   if(!task&&records.some(r=>r.attributeName==='data-chat-surface'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches('[data-chat-surface]')||n.querySelector('[data-chat-surface]')))))task=requestAnimationFrame(sync)
   })
   function clear(){observer.disconnect();cancelAnimationFrame(task);task=0;for(const v of mounted.values())v.dispose();mounted.clear();style.remove()}
   function choose(){
@@ -2190,7 +2195,7 @@ export default {
    if(i<0)return
    const dest='world-'+voyageRows[i].id
    prefs={level:storage.get('level','alive'),paused:storage.get('paused',false)===true,hud:storage.get('hud',true)!==false,world:storage.get(dest,0)===1?1:0,save:(k,v)=>storage.set(k==='world'?dest:k,v)}
-   document.head.append(style);observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-chat-surface']});sync()
+   document.head.append(style);observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-chat-surface','data-pane-hidden']});sync()
   }
   function command(id,label,run,detail){ctx.register({area:PALETTE_AREA,id,data:{id:'voyages-collection.'+id,label:'Voyages · '+label,keywords:['voyages','theme',label],run,detail}})}
   voyageRows.forEach((row,i)=>{

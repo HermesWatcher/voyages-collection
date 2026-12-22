@@ -7,19 +7,20 @@ function voyageMount(host,index,prefs){
  host.setAttribute('data-voyages-host','')
  const images={}
  for(const [k,url]of Object.entries(voyageArt[index])){const im=new Image();im.src=url;im.alt='';images[k]=im}
- root.append(images.a,canvas);host.prepend(root)
+ root.append(prefs.world?images.b:images.a,canvas);host.prepend(root)
  const g=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
  const {min,max,abs,hypot,PI}=Math
  const keys=['hero','second','prop','land','sky','typing','sweep','jump','drag']
  const s={images,state:{},points:{},world:prefs.world||0,t:0,dt:0,over:false,mx:0,my:0,hover:'',drag:null,rail:Array(16).fill(0),age:{},last:{}}
  for(const k of keys){s.age[k]=999;s.last[k]=[0,0]}
+ const parked=()=>!!host.closest('[data-pane-hidden]')
  let open=false,visible=true,ready=false,alive=true,raf=0,pending=0,previous=0,box,input,press=null,second=false,hovered=0
  const hits=new Set(),cells=Array(16).fill(-10)
  function layout(){
   pending=0;if(!alive)return
   if(!host.contains(root))host.prepend(root)
   const thread=host.querySelector('[data-slot="aui_thread-content"]')
-  const empty=thread&&!thread.querySelector(':scope > :not([data-approval-stack],[aria-hidden="true"],.grid.flex-1:empty),[data-stack-count]:not([data-stack-count="0"])')
+  const empty=thread&&!thread.querySelector(':scope > :not([data-approval-stack],[aria-hidden="true"],.grid.flex-1:empty,.grid.flex-1:has(> [data-chat-empty-host])),[data-stack-count]:not([data-stack-count="0"])')
   const el=host.querySelector('[data-slot="composer-root"]:not([data-popped-out])')
   if(input!==el){if(input)resize.unobserve(input);input=el;if(input)resize.observe(input)}
   const r=input?.getBoundingClientRect()
@@ -39,12 +40,12 @@ function voyageMount(host,index,prefs){
  function schedule(){if(alive&&!pending)pending=requestAnimationFrame(layout)}
  function refresh(){
   cancelAnimationFrame(raf);raf=0
-  s.still=!!(prefs.paused||reduced.matches||!visible||!open||document.hidden)
+  s.still=!!(prefs.paused||reduced.matches||!visible||!open||document.hidden||parked())
   s.hud=prefs.hud;s.alive=prefs.level==='alive'
   root.classList.toggle('ph-still',s.still)
   if(s.still||prefs.level==='ambient')leave()
-  if(reduced.matches&&s.age.jump<3.5){if(s.age.jump<1.75)swap();s.age.jump=999}
-  if(ready&&open&&visible&&g&&!document.hidden&&s.W&&s.H&&s.S>0)raf=requestAnimationFrame(frame)
+  if((prefs.paused||reduced.matches)&&s.age.jump<3.5){if(s.age.jump<1.75)swap();s.age.jump=999}
+  if(ready&&open&&visible&&g&&!document.hidden&&!parked()&&s.W&&s.H&&s.S>0)raf=requestAnimationFrame(frame)
  }
  function swap(){s.world=1-s.world;prefs.world=s.world;prefs.save('world',s.world)}
  function hit(x,y){

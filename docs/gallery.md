@@ -1,6 +1,6 @@
 # Voyages Collection in motion
 
-[Download the full collection](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Collection-v1.0.0.zip) · [Install and configure](../README.md#install) · [Try the scenes online](https://hermeswatcher.com/themes/voyages-collection)
+[Download the full collection](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Collection-v1.0.1.zip) · [Install and configure](../README.md#install) · [Try the scenes online](https://hermeswatcher.com/themes/voyages-collection)
 
 ![All ten themes in Hermes Desktop](voyages.jpg)
 
@@ -8,7 +8,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Perihelion
 
-**Pelagos / Cinder** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Perihelion-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=perihelion) · [Screenshot](media/perihelion.webp)
+**Pelagos / Cinder** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Perihelion-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=perihelion) · [Screenshot](media/perihelion.webp)
 
 ![A survey vessel and tethered astronaut above the blue limb of Pelagos.](media/perihelion.gif)
 
@@ -26,7 +26,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Canopy Call
 
-**Sunrise / Moonpool** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Canopy-Call-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=canopy-call) · [Screenshot](media/canopy-call.webp)
+**Sunrise / Moonpool** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Canopy-Call-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=canopy-call) · [Screenshot](media/canopy-call.webp)
 
 ![A scarlet macaw and a tree frog share the jungle above a lagoon.](media/canopy-call.gif)
 
@@ -44,7 +44,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Neon Courier
 
-**Nightfall / Daybreak** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Neon-Courier-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=neon-courier) · [Screenshot](media/neon-courier.webp)
+**Nightfall / Daybreak** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Neon-Courier-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=neon-courier) · [Screenshot](media/neon-courier.webp)
 
 ![A helmeted courier and a cargo drone fly above a city.](media/neon-courier.gif)
 
@@ -62,7 +62,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Rainy Chapter
 
-**Loft / London** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Rainy-Chapter-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=rainy-chapter) · [Screenshot](media/rainy-chapter.webp)
+**Loft / London** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Rainy-Chapter-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=rainy-chapter) · [Screenshot](media/rainy-chapter.webp)
 
 ![An orange tabby and a teal teacup on a row of leather books in a rainlit library.](media/rainy-chapter.gif)
 
@@ -80,7 +80,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Blue Below
 
-**Reef / Abyss** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Blue-Below-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=blue-below) · [Screenshot](media/blue-below.webp)
+**Reef / Abyss** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Blue-Below-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=blue-below) · [Screenshot](media/blue-below.webp)
 
 ![A giant manta and green sea turtle cross sunken arches above living coral.](media/blue-below.gif)
 
@@ -98,7 +98,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Polar Post
 
-**Fjord / Ice shelf** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Polar-Post-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=polar-post) · [Screenshot](media/polar-post.webp)
+**Fjord / Ice shelf** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Polar-Post-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=polar-post) · [Screenshot](media/polar-post.webp)
 
 ![A red-scarfed Arctic fox beside a brass lantern, with snow and flowing aurora above a frozen fjord.](media/polar-post.gif)
 
@@ -116,7 +116,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Ember Isles
 
-**Sunspire / Ashfall** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Ember-Isles-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=ember-isles) · [Screenshot](media/ember-isles.webp)
+**Sunspire / Ashfall** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Ember-Isles-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=ember-isles) · [Screenshot](media/ember-isles.webp)
 
 ![An emerald dragon glides above a glowing egg and a row of jewels against floating castles and waterfalls.](media/ember-isles.gif)
 
@@ -134,7 +134,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Petal Pond
 
-**Sakura / Maple** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Petal-Pond-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=petal-pond) · [Screenshot](media/petal-pond.webp)
+**Sakura / Maple** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Petal-Pond-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=petal-pond) · [Screenshot](media/petal-pond.webp)
 
 ![Four ornamental koi and a floating lotus in a Japanese garden pond.](media/petal-pond.gif)
 
@@ -152,7 +152,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Sunset Miles
 
-**Mesa / Pacific** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Sunset-Miles-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=sunset-miles) · [Screenshot](media/sunset-miles.webp)
+**Mesa / Pacific** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Sunset-Miles-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=sunset-miles) · [Screenshot](media/sunset-miles.webp)
 
 ![A retriever drives a vintage orange surf van beneath a striped balloon.](media/sunset-miles.gif)
 
@@ -170,7 +170,7 @@ Each clip shows a character, a second object and a sweep across the prompt. Use 
 
 ## Star Keeper
 
-**Summit / Aurora** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.0/Voyages-Star-Keeper-v1.0.0.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=star-keeper) · [Screenshot](media/star-keeper.webp)
+**Summit / Aurora** · [Download ZIP](https://github.com/HermesWatcher/voyages-collection/releases/download/v1.0.1/Voyages-Star-Keeper-v1.0.1.zip) · [Try online](https://hermeswatcher.com/themes/voyages-collection?theme=star-keeper) · [Screenshot](media/star-keeper.webp)
 
 ![A clockwork astronomer reads beside a snowy owl under a starry sky.](media/star-keeper.gif)
 

@@ -1,4 +1,4 @@
-# Voyages Collection 1.0.0
+# Voyages Collection 1.0.1
 
 Ten interactive scenes for Hermes Desktop by HermesWatcher, in one plugin. No account, provider changes or network access required by the plugin.
 

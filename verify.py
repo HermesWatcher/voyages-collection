@@ -2,6 +2,8 @@
 import base64
 import hashlib
 import json
+import shutil
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -12,7 +14,14 @@ def check(condition, message):
     if not condition:
         raise ValueError(message)
 
-def inspect(name, plugin):
+node = shutil.which('node')
+check(node, 'Install Node.js 22 or later. The verifier uses it to load every plugin.')
+
+def load(script, plugin, themes, label):
+    run = subprocess.run([node, str(base / 'check_plugin.mjs'), plugin, str(themes)], input=script, capture_output=True)
+    check(run.returncode == 0, label + ' does not load\n' + run.stderr.decode(errors='replace')[-1500:])
+
+def inspect(name, plugin, themes=1):
     member = plugin + '/plugin.js'
     with zipfile.ZipFile(dist / name) as archive:
         check(archive.namelist() == ['README.md', member], name)
@@ -21,21 +30,22 @@ def inspect(name, plugin):
         guide = archive.read('README.md').decode()
     check(len(script) <= 16 * 1024 ** 2, 'Plugin too large')
     check(("id:'" + plugin + "'").encode() in script, 'Plugin ID')
+    load(script, plugin, themes, name)
     for notice in ['LICENSE', 'ARTWORK.md']:
         check((base / notice).read_text('utf-8').strip() in guide, notice)
     return script, guide
 
 rows = json.loads((dist / 'scenes.json').read_bytes())
 check(len(rows) == len({r['id'] for r in rows}) == 10, 'Registry')
-singles = ['Voyages-' + r['name'].replace(' ', '-') + '-v1.0.0.zip' for r in rows]
-collection = 'Voyages-Collection-v1.0.0.zip'
+singles = ['Voyages-' + r['name'].replace(' ', '-') + '-v1.0.1.zip' for r in rows]
+collection = 'Voyages-Collection-v1.0.1.zip'
 names = [collection, 'voyages.html', *singles]
 sums = (dist / 'SHA256SUMS.txt').read_text().splitlines()
 check(len(sums) == len(names), 'Expected twelve artifacts')
 for line, name in zip(sums, names):
     check(line == hashlib.sha256((dist / name).read_bytes()).hexdigest() + '  ' + name, name)
 
-pack, guide = inspect(collection, 'voyages-collection')
+pack, guide = inspect(collection, 'voyages-collection', 10)
 check((base / 'plugin.js').read_bytes() == pack, 'Root plugin.js differs from the pack. Run python build.py --refresh-plugin and review the result.')
 preview = (dist / 'voyages.html').read_bytes()
 for i, row in enumerate(rows):

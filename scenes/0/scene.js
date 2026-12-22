@@ -255,7 +255,7 @@ function phImage(k){
 }
 function phMount(host,prefs){
  const root=document.createElement('div'),canvas=document.createElement('canvas'),g=canvas.getContext('2d')
- const fallback=new Image();fallback.src=phArt.a;fallback.alt=''
+ const fallback=new Image();fallback.src=prefs.world?phArt.b:phArt.a;fallback.alt=''
  root.className='ph-stage';root.setAttribute('aria-hidden','true');root.append(fallback,canvas)
  host.setAttribute('data-voyages-host','');host.prepend(root)
  const images=['a','b','ring','fire','ship','eva'].map(phImage)
@@ -263,6 +263,7 @@ function phMount(host,prefs){
  const {min,max,sin,cos,abs,pow,PI,hypot,exp}=Math,TAU=PI*2
  const sat=v=>min(1,max(0,v)),ease=v=>sat(v)**2*(3-2*sat(v)),lerp=(a,b,k)=>a+(b-a)*k
  const envelope=(age,d,r=.3)=>ease(age/r)*ease((d-age)/r)
+ const parked=()=>!!host.closest('[data-pane-hidden]')
  let alive=true,visible=true,open=false,still=false,raf=0,layout=0,last=0,t=0,seed=281,ready=false
  let W,H,D,S,L,C,U,F,input,area,points={},mx=0,my=0,px=0,py=0,hover='',entered=0,over=false
  let drag=null,floatX=0,floatY=0,speedX=0,speedY=0,freed=-50,down=null
@@ -391,7 +392,7 @@ function phMount(host,prefs){
   layout=0;if(!alive)return
   if(root.parentElement!==host)host.prepend(root)
   const thread=host.querySelector('[data-slot="aui_thread-content"]')
-  const empty=thread&&!thread.querySelector(':scope > :not([data-approval-stack],[aria-hidden="true"],.grid.flex-1:empty),[data-stack-count]:not([data-stack-count="0"])')
+  const empty=thread&&!thread.querySelector(':scope > :not([data-approval-stack],[aria-hidden="true"],.grid.flex-1:empty,.grid.flex-1:has(> [data-chat-empty-host])),[data-stack-count]:not([data-stack-count="0"])')
   const next=host.querySelector('[data-slot="composer-root"]:not([data-popped-out])')
   if(input!==next){if(input)resize.unobserve(input);input=next;if(input)resize.observe(input)}
   const r=input?.getBoundingClientRect()
@@ -409,11 +410,11 @@ function phMount(host,prefs){
  function schedule(){if(alive&&!layout)layout=requestAnimationFrame(measure)}
  function refresh(){
   cancelAnimationFrame(raf);raf=0
-  still=prefs.paused||reduced.matches||document.hidden||!visible||!open
+  still=prefs.paused||reduced.matches||document.hidden||!visible||!open||parked()
   root.classList.toggle('ph-still',still)
   if(still)leave()
-  if(reduced.matches&&t-jump<4.7){if(!changed)setWorld(1-world);changed=true;jump=-50}
-  if(open&&visible&&!document.hidden&&ready&&g&&W&&H&&S>0)raf=requestAnimationFrame(frame)
+  if((prefs.paused||reduced.matches)&&t-jump<4.7){if(!changed)setWorld(1-world);changed=true;jump=-50}
+  if(open&&visible&&!document.hidden&&!parked()&&ready&&g&&W&&H&&S>0)raf=requestAnimationFrame(frame)
  }
  function frame(now){
   raf=0;if(!alive||!open||!visible||document.hidden)return

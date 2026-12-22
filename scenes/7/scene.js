@@ -154,8 +154,9 @@ function draw(g,s){
    const [cx,cy]=s.last.sky,spin=swirl*5+i*2
    petal(cx+cos(spin)*W*swirl*.61,cy+sin(spin)*H*.46*swirl+H*.21*swirl,9*U,spin+angle,pulse(swirl,1,.12))
   }
-  const lift=(a.typing-.02*i)/2.2
-  if(lift>0&&lift<1&&i%2===0)petal(L+C*(.5+.39*cos(i*7)*lift),S-8-roof*.73*lift*(.5+.49*depth),7*U,i+t*2,1-lift)
+  // Every key restarts a.typing, so each petal keeps its own clock and steady typing carries it all the way up.
+  const lift=a.typing<2.2?(t/2.2+.02*i)%1:0
+  if(lift>0&&lift<1&&i%2===0)petal(L+C*(.5+.39*cos(i*7)*lift),S-8-roof*.73*lift*(.5+.49*depth),7*U,i+t*2,(1-lift)*min(1,(2.2-a.typing)*2))
  }
  g.restore()
 }

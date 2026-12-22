@@ -11,7 +11,9 @@ export default {
    if(active!==-1)for(const el of document.querySelectorAll('[data-chat-surface]'))if(!mounted.has(el))mounted.set(el,voyageMount(el,active,prefs))
   }
   const observer=new MutationObserver(records=>{
-   if(!task&&records.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches('[data-chat-surface]')||n.querySelector('[data-chat-surface]')))))task=requestAnimationFrame(sync)
+   // Desktop keeps inactive tabs mounted. Stop drawing while a scene is behind one.
+   if(records.some(r=>r.attributeName==='data-pane-hidden'))for(const m of mounted.values())m.refresh()
+   if(!task&&records.some(r=>r.attributeName==='data-chat-surface'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches('[data-chat-surface]')||n.querySelector('[data-chat-surface]')))))task=requestAnimationFrame(sync)
   })
   function clear(){observer.disconnect();cancelAnimationFrame(task);task=0;for(const v of mounted.values())v.dispose();mounted.clear();style.remove()}
   function choose(){
@@ -21,7 +23,7 @@ export default {
    if(i<0)return
    const dest='world-'+voyageRows[i].id
    prefs={level:storage.get('level','alive'),paused:storage.get('paused',false)===true,hud:storage.get('hud',true)!==false,world:storage.get(dest,0)===1?1:0,save:(k,v)=>storage.set(k==='world'?dest:k,v)}
-   document.head.append(style);observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-chat-surface']});sync()
+   document.head.append(style);observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-chat-surface','data-pane-hidden']});sync()
   }
   function command(id,label,run,detail){ctx.register({area:PALETTE_AREA,id,data:{id:'voyages-collection.'+id,label:'Voyages · '+label,keywords:['voyages','theme',label],run,detail}})}
   voyageRows.forEach((row,i)=>{

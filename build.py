@@ -41,14 +41,14 @@ def solo(index, row, images, factory):
  steps = steps.replace('voyages-collection',plugin).replace('Voyages Collection',label)
  steps = steps.replace('This collection has its own folder and IDs. If you already use the stand-alone Perihelion preview, the collection adds a separately named Voyages version.', 'If you already have Voyages Collection installed, it includes this scene. Installing both creates separate choices and settings.')
  steps = steps.replace('Search for Voyages, pick a scene',f'Search for Voyages Solo, pick {label}').replace('Search Voyages in',f'Search Voyages Solo {row["name"]} in')
- guide = f"# {label} 1.0.0\n\nA standalone theme for Hermes Desktop by HermesWatcher.\n\n"+steps
+ guide = f"# {label} 1.0.1\n\nA standalone theme for Hermes Desktop by HermesWatcher.\n\n"+steps
  guide += '## Scene guide\n\n'+row['tip']+'\n\n'
  guide += '\n'.join('- '+k.title()+' — '+v for k,v in row['actions'].items())
  guide += '\n\n## Artwork\n\n'+read('ARTWORK.md')+'\n## Code license\n\n'+license_text
- archive = out/('Voyages-'+row['name'].replace(' ','-')+'-v1.0.0.zip')
+ archive = out/('Voyages-'+row['name'].replace(' ','-')+'-v1.0.1.zip')
  with zipfile.ZipFile(archive,'w') as z:
   for name,data in [('README.md',guide),(plugin+'/plugin.js',script)]:
-   info=zipfile.ZipInfo(name,(2026,12,21,0,0,0))
+   info=zipfile.ZipInfo(name,(2026,12,22,0,0,0))
    info.create_system=3
    info.external_attr=0o100644<<16
    z.writestr(info,data,compress_type=zipfile.ZIP_STORED)
@@ -82,10 +82,10 @@ def build(indices,preview):
  if len(script.encode()) > 16*1024**2: raise ValueError('Plugin exceeds the desktop limit')
  if sys.argv[1:]==['--refresh-plugin']:
   (root/'plugin.js').write_bytes(script.encode())
- archive=out/'Voyages-Collection-v1.0.0.zip'
+ archive=out/'Voyages-Collection-v1.0.1.zip'
  with zipfile.ZipFile(archive,'w') as z:
   for name,data in [('README.md',guide),('voyages-collection/plugin.js',script)]:
-   info=zipfile.ZipInfo(name,(2026,12,21,0,0,0));info.create_system=3;info.external_attr=0o100644<<16
+   info=zipfile.ZipInfo(name,(2026,12,22,0,0,0));info.create_system=3;info.external_attr=0o100644<<16
    z.writestr(info,data,compress_type=zipfile.ZIP_STORED)
  for f in [archive,out/'voyages.html']:
   print(f.name,f.stat().st_size,digest(f));assert f.stat().st_size<=24*1024**2
